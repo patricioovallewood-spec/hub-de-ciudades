@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" data-i18n="meta_desc" content="HUB — Ciudades de América Latina y el Caribe por la Innovación. Plataforma regional para conectar gobiernos locales y fortalecer capacidades de innovación." />
+<meta name="theme-color" content="#FE9834" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="HUB — Ciudades de América Latina y el Caribe por la Innovación" />
+<meta property="og:description" content="Plataforma regional para conectar gobiernos locales y fortalecer capacidades de innovación urbana en América Latina y el Caribe." />
+<meta property="og:locale" content="es_LA" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://[TU-DOMINIO]/" />
+
+<meta name="twitter:card" content="summary_large_image" />
+
+<title data-i18n="page_title">HUB — Ciudades de América Latina y el Caribe por la Innovación</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Sustitutos libres del sistema tipográfico del manual:
+     Archivo Black ≈ DRUK Wide Heavy (display ultra-condensed)
+     Inter ≈ Univers (body humanista) -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "HUB de Ciudades",
+  "alternateName": "HUB — Ciudades de América Latina y el Caribe por la Innovación",
+  "description": "Plataforma regional para conectar gobiernos locales y fortalecer capacidades de innovación urbana en América Latina y el Caribe.",
+  "url": "https://[TU-DOMINIO]/",
+  "areaServed": "Latin America and the Caribbean",
+  "inLanguage": ["es", "en"]
+}
+</script>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS — Manual de Identidad HUB
+   Paleta oficial. Regla del manual: ningún color es principal,
+   combinar solo con blanco, policromo solo sobre fondo blanco neutro.
+   ========================================================= */
+:root {
+  --teal:       #046C91;
+  --mandarina:  #FE9834;
+  --carmin:     #F8643E;
+  --rosa:       #FFB6C1;
+  --lima:       #D8EA48;
+  --teal-2:     #157A96;
+  --mandarina-2:#F4A04B;
+  --carmin-2:   #F77858;
+  --rosa-2:     #DFB1B7;
+  --lima-2:     #CDDE53;
+
+  --blanco:     #FFFFFF;
+  --negro:      #0A0A0A;
+  --tinta:      #1A1A1A;
+  --tinta-suave:#4A4A4A;
+  --gris:       #8A8A8A;
+  --crema:      #FAFAF7;
+  --linea:      #E8E8E0;
+
+  --font-display: 'Archivo Black', 'DRUK Wide', system-ui, sans-serif;
+  --font-body:    'Inter', 'Univers', system-ui, sans-serif;
+
+  --fs-300: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --fs-400: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  --fs-500: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-600: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --fs-700: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --fs-800: clamp(2.75rem, 2rem + 3.5vw, 4.75rem);
+  --fs-900: clamp(3.5rem, 2.4rem + 5.5vw, 7rem);
+
+  --sp-1: 0.5rem;  --sp-2: 1rem;   --sp-3: 1.5rem;
+  --sp-4: 2rem;    --sp-5: 3rem;   --sp-6: 4rem;
+  --sp-7: 6rem;    --sp-8: 8rem;
+
+  --container: 1320px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(10,10,10,.06);
+  --shadow-md: 0 12px 32px rgba(10,10,10,.10);
+
+  --ease: cubic-bezier(.22,.8,.28,1);
+  --dur:  260ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-400);
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--blanco);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: var(--teal); text-decoration: none; transition: color var(--dur) var(--ease); }
+a:hover { color: var(--carmin); }
+
+:focus-visible {
+  outline: 3px solid var(--mandarina);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: absolute; top: -100px; left: var(--sp-2);
+  background: var(--negro); color: var(--blanco);
+  padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-sm);
+  z-index: 1000; transition: top var(--dur) var(--ease);
+}
+.skip-link:focus { top: var(--sp-2); color: var(--blanco); }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--sp-3); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  margin: 0 0 var(--sp-3);
+  text-transform: uppercase;
+}
+h1 { font-size: var(--fs-900); }
+h2 { font-size: var(--fs-800); }
+h3 { font-size: var(--fs-600); }
+h4 {
+  font-size: var(--fs-500);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0 0 var(--sp-2);
+}
+p  { margin: 0 0 var(--sp-2); color: var(--tinta-suave); max-width: 62ch; font-size: var(--fs-400); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--carmin);
+  margin-bottom: var(--sp-3);
+}
+
+.iso-hub { display: inline-block; width: 36px; height: 36px; flex-shrink: 0; }
+.iso-hub svg { width: 100%; height: 100%; }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--linea);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; }
+.brand {
+  display: flex; align-items: center; gap: var(--sp-1);
+  font-family: var(--font-display);
+  color: var(--negro);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.nav-list { display: flex; gap: var(--sp-3); list-style: none; margin: 0; padding: 0; }
+.nav-list a {
+  color: var(--tinta);
+  font-weight: 500;
+  font-size: var(--fs-400);
+  padding: 6px 0;
+  position: relative;
+}
+.nav-list a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 0; height: 2px; background: var(--carmin);
+  transition: width var(--dur) var(--ease);
+}
+.nav-list a:hover::after { width: 100%; }
+.nav-list a:hover { color: var(--negro); }
+
+.nav-actions { display: flex; align-items: center; gap: var(--sp-2); }
+.lang-toggle {
+  display: inline-flex; align-items: center;
+  background: var(--crema); border: 1px solid var(--linea);
+  border-radius: 999px; padding: 3px;
+  font-family: var(--font-body); font-weight: 700; font-size: var(--fs-300);
+}
+.lang-toggle button { padding: 6px 14px; border-radius: 999px; color: var(--gris); transition: all var(--dur) var(--ease); }
+.lang-toggle button.active { background: var(--negro); color: var(--blanco); }
+
+.nav-cta {
+  background: var(--mandarina); color: var(--negro);
+  padding: 12px 22px; border-radius: 999px;
+  font-weight: 700; font-size: var(--fs-300);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  transition: all var(--dur) var(--ease);
+}
+.nav-cta:hover { background: var(--negro); color: var(--blanco); transform: translateY(-1px); }
+
+.menu-toggle { display: none; width: 44px; height: 44px; border-radius: var(--radius-sm); align-items: center; justify-content: center; }
+.menu-toggle span { width: 22px; height: 2px; background: var(--tinta); position: relative; }
+.menu-toggle span::before, .menu-toggle span::after { content: ''; position: absolute; left: 0; width: 22px; height: 2px; background: var(--tinta); }
+.menu-toggle span::before { top: -7px; }
+.menu-toggle span::after  { top: 7px; }
+
+@media (max-width: 980px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-list { display: none; }
+  .nav-list.is-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--blanco); padding: var(--sp-3);
+    border-bottom: 1px solid var(--linea);
+    box-shadow: var(--shadow-md); gap: var(--sp-2);
+  }
+  .nav-cta { display: none; }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative; overflow: hidden;
+  padding: var(--sp-7) 0 var(--sp-6);
+  background: var(--mandarina); color: var(--negro);
+  isolation: isolate;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 520px; height: 520px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-opacity='0.5'><g transform='translate(100,40)'><path d='M0,0 L24,-12 L48,0 L48,24 L24,36 L0,24 Z M0,0 L0,24 M24,-12 L24,12 M24,12 L48,0 M24,12 L24,36'/></g><g transform='translate(50,90)'><path d='M0,0 L24,-12 L48,0 L48,24 L24,36 L0,24 Z M0,0 L0,24 M24,-12 L24,12 M24,12 L48,0 M24,12 L24,36'/></g><g transform='translate(140,90)'><path d='M0,0 L24,-12 L48,0 L48,24 L24,36 L0,24 Z M0,0 L0,24 M24,-12 L24,12 M24,12 L48,0 M24,12 L24,36'/></g><g transform='translate(95,140)'><path d='M0,0 L24,-12 L48,0 L48,24 L24,36 L0,24 Z M0,0 L0,24 M24,-12 L24,12 M24,12 L48,0 M24,12 L24,36'/></g></svg>");
+  background-size: contain; background-repeat: no-repeat;
+  z-index: -1; pointer-events: none; opacity: 0.55;
+}
+@media (max-width: 760px) { .hero::after { width: 320px; height: 320px; bottom: -40px; right: -60px; } }
+
+.hero-content { position: relative; z-index: 1; max-width: 1000px; }
+.hero .eyebrow { color: var(--negro); }
+.hero h1 { font-size: var(--fs-900); margin-bottom: var(--sp-4); color: var(--negro); }
+.hero p.lead {
+  font-size: var(--fs-500); color: var(--negro); font-weight: 500;
+  max-width: 58ch; margin-bottom: var(--sp-4); line-height: 1.4;
+}
+.hero-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 16px 32px; border-radius: 999px;
+  font-family: var(--font-body); font-weight: 700; font-size: var(--fs-400);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  transition: all var(--dur) var(--ease);
+  cursor: pointer; border: 2px solid transparent;
+}
+.btn-primary { background: var(--negro); color: var(--blanco); }
+.btn-primary:hover { background: var(--blanco); color: var(--negro); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: transparent; color: var(--negro); border-color: var(--negro); }
+.btn-secondary:hover { background: var(--negro); color: var(--blanco); transform: translateY(-2px); }
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+.marquee {
+  background: var(--negro); color: var(--blanco);
+  padding: var(--sp-3) 0; overflow: hidden; position: relative;
+}
+.marquee-track {
+  display: flex; gap: var(--sp-5);
+  animation: marquee 50s linear infinite;
+  white-space: nowrap;
+  font-family: var(--font-display); font-size: var(--fs-600);
+  text-transform: uppercase;
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: var(--sp-5); }
+.marquee-track span::after {
+  content: ''; width: 12px; height: 12px;
+  background: var(--mandarina); transform: rotate(45deg);
+}
+.marquee-track span:nth-child(5n)::after   { background: var(--carmin); }
+.marquee-track span:nth-child(5n+1)::after { background: var(--lima); }
+.marquee-track span:nth-child(5n+2)::after { background: var(--teal); }
+.marquee-track span:nth-child(5n+3)::after { background: var(--rosa); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; white-space: normal; }
+}
+
+/* =========================================================
+   IDEAS FUERZA
+   ========================================================= */
+.ideas-fuerza { background: var(--blanco); padding: var(--sp-7) 0; border-bottom: 1px solid var(--linea); }
+.ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0; margin-top: var(--sp-4);
+  border-top: 2px solid var(--negro); border-left: 2px solid var(--negro);
+}
+.idea {
+  padding: var(--sp-4);
+  border-right: 2px solid var(--negro); border-bottom: 2px solid var(--negro);
+  background: var(--blanco); transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.idea:nth-child(1):hover { background: var(--mandarina); }
+.idea:nth-child(2):hover { background: var(--carmin); color: var(--blanco); }
+.idea:nth-child(3):hover { background: var(--lima); }
+.idea:nth-child(4):hover { background: var(--teal); color: var(--blanco); }
+.idea:nth-child(5):hover { background: var(--rosa); }
+.idea:nth-child(6):hover { background: var(--mandarina); }
+.idea:nth-child(7):hover { background: var(--lima); }
+.idea:nth-child(8):hover { background: var(--carmin); color: var(--blanco); }
+
+.idea-num { font-family: var(--font-display); font-size: var(--fs-400); display: block; margin-bottom: var(--sp-2); }
+.idea h4 {
+  font-family: var(--font-display); font-size: var(--fs-500);
+  text-transform: uppercase; margin: 0;
+  letter-spacing: -0.01em; line-height: 1.05;
+}
+
+/* =========================================================
+   PROPUESTA DE VALOR
+   ========================================================= */
+.propuesta { padding: var(--sp-7) 0; background: var(--crema); }
+.propuesta-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--sp-5); margin-top: var(--sp-5);
+}
+.prop-col h3 { font-family: var(--font-display); font-size: var(--fs-600); margin-bottom: var(--sp-3); }
+.prop-col:nth-child(1) h3 { color: var(--teal); }
+.prop-col:nth-child(2) h3 { color: var(--carmin); }
+
+.prop-list { list-style: none; padding: 0; margin: 0; }
+.prop-list li {
+  padding: var(--sp-2) 0; border-bottom: 1px solid var(--linea);
+  font-size: var(--fs-400); color: var(--tinta);
+  display: flex; gap: var(--sp-2); align-items: flex-start;
+}
+.prop-list li::before { content: '◆'; flex-shrink: 0; }
+.prop-col:nth-child(1) .prop-list li::before { color: var(--teal); }
+.prop-col:nth-child(2) .prop-list li::before { color: var(--carmin); }
+
+@media (max-width: 760px) { .propuesta-grid { grid-template-columns: 1fr; gap: var(--sp-4); } }
+
+/* =========================================================
+   AUDIENCIAS
+   ========================================================= */
+.audiencias { padding: var(--sp-7) 0; background: var(--blanco); }
+.aud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+.aud-card {
+  padding: var(--sp-4); border-radius: var(--radius-md);
+  position: relative; overflow: hidden; min-height: 200px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform var(--dur) var(--ease);
+}
+.aud-card:hover { transform: translateY(-4px); }
+.aud-card .level {
+  font-family: var(--font-display); font-size: var(--fs-300);
+  text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7;
+}
+.aud-card h4 {
+  font-family: var(--font-display); text-transform: uppercase;
+  font-size: var(--fs-500); margin: var(--sp-2) 0; line-height: 1;
+}
+.aud-card p { color: inherit; opacity: 0.9; font-size: var(--fs-300); margin: 0; max-width: 100%; }
+
+.aud-card.nucleo    { background: var(--carmin); color: var(--blanco); }
+.aud-card.impulso   { background: var(--teal);   color: var(--blanco); }
+.aud-card.expansion { background: var(--lima);   color: var(--negro); }
+.aud-card.ampliada  { background: var(--rosa);   color: var(--negro); }
+
+/* =========================================================
+   CIUDADES (customización del logo)
+   ========================================================= */
+.custom-ciudad { padding: var(--sp-7) 0; background: var(--negro); color: var(--blanco); }
+.custom-ciudad h2, .custom-ciudad h3 { color: var(--blanco); }
+.custom-ciudad .eyebrow { color: var(--lima); }
+.custom-ciudad p { color: rgba(255,255,255,.75); }
+
+.labels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+.city-label {
+  display: flex; align-items: stretch;
+  background: var(--blanco); border-radius: var(--radius-sm);
+  overflow: hidden; height: 80px;
+  transition: transform var(--dur) var(--ease);
+}
+.city-label:hover { transform: translateY(-2px); }
+.city-label .hub-part {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 2rem;
+  color: var(--negro); text-transform: uppercase;
+  letter-spacing: -0.02em; background: var(--blanco);
+}
+.city-label .city-part {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 16px;
+  font-family: var(--font-display); font-size: 0.72rem;
+  text-transform: uppercase; line-height: 1;
+  color: var(--blanco); text-align: center;
+  letter-spacing: 0.04em; min-width: 90px;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+.city-label.c-mandarina .city-part { background: var(--mandarina); color: var(--negro); }
+.city-label.c-carmin    .city-part { background: var(--carmin); }
+.city-label.c-teal      .city-part { background: var(--teal); }
+.city-label.c-lima      .city-part { background: var(--lima); color: var(--negro); }
+.city-label.c-rosa      .city-part { background: var(--rosa); color: var(--negro); }
+
+/* =========================================================
+   CTA FINAL
+   ========================================================= */
+.cta-final {
+  padding: var(--sp-8) 0; background: var(--lima); color: var(--negro);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-final h2 { color: var(--negro); font-size: var(--fs-800); max-width: 22ch; margin-inline: auto; }
+.cta-final p { color: var(--negro); font-size: var(--fs-500); margin: 0 auto var(--sp-4); max-width: 50ch; font-weight: 500; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--negro); color: rgba(255,255,255,.7);
+  padding: var(--sp-5) 0 var(--sp-3);
+  font-size: var(--fs-300);
+  border-top: 4px solid var(--mandarina);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+.site-footer h5 {
+  color: var(--blanco); font-family: var(--font-display);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  font-size: var(--fs-300); margin: 0 0 var(--sp-2);
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: var(--sp-1); }
+.site-footer a { color: rgba(255,255,255,.7); }
+.site-footer a:hover { color: var(--mandarina); }
+.footer-bottom {
+  padding-top: var(--sp-3); border-top: 1px solid rgba(255,255,255,.15);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2);
+}
+.footer-brand-line {
+  display: flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-display); font-size: var(--fs-500);
+  color: var(--blanco); text-transform: uppercase; margin-bottom: var(--sp-2);
+}
+.baseline {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: var(--fs-300); text-transform: uppercase;
+  letter-spacing: 0.08em; color: rgba(255,255,255,.7);
+  margin: 0;
+}
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-3); } }
+@media (max-width: 540px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   REVEAL
+   ========================================================= */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+section { padding: var(--sp-7) 0; }
+.section-head { max-width: 760px; margin-bottom: var(--sp-4); }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="HUB de Ciudades">
+      <span class="iso-hub" style="color:var(--negro)" aria-hidden="true">
+        <!-- Isotipo oficial: 4 cubos isométricos -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g fill="currentColor">
+            <path d="M50,8 L66,16 L66,32 L50,40 L34,32 L34,16 Z"/>
+            <path d="M22,38 L38,46 L38,62 L22,70 L6,62 L6,46 Z"/>
+            <path d="M78,38 L94,46 L94,62 L78,70 L62,62 L62,46 Z"/>
+            <path d="M50,68 L66,76 L66,92 L50,100 L34,92 L34,76 Z"/>
+          </g>
+        </svg>
+      </span>
+      HUB
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#propuesta" data-i18n="nav_value">Propuesta</a></li>
+        <li><a href="#audiencias" data-i18n="nav_aud">Audiencias</a></li>
+        <li><a href="#ciudades" data-i18n="nav_cities">Ciudades</a></li>
+        <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Idioma">
+        <button data-lang-btn="es" class="active" aria-pressed="true">ES</button>
+        <button data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="nav-cta" href="#contacto" data-i18n="nav_cta">Sumarse</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-list">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="container hero-content">
+    <span class="eyebrow" data-i18n="hero_eyebrow">América Latina y el Caribe</span>
+    <h1 data-i18n="hero_title">Ciudades por la innovación.</h1>
+    <p class="lead" data-i18n="hero_lead">
+      Una plataforma regional para conectar gobiernos locales y fortalecer
+      capacidades de innovación orientadas a resolver los retos urbanos
+      compartidos por las municipalidades de la región.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#propuesta" data-i18n="hero_cta1">Conocer la propuesta</a>
+      <a class="btn btn-secondary" href="#contacto" data-i18n="hero_cta2">Sumar mi ciudad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MARQUEE ============================ -->
+<div class="marquee" aria-label="Ciudades de América Latina y el Caribe">
+  <div class="marquee-track" aria-hidden="true">
+    <span>São Paulo</span><span>Buenos Aires</span><span>Ciudad de México</span><span>Bogotá</span><span>Lima</span><span>Santiago</span><span>Quito</span><span>Montevideo</span><span>Querétaro</span><span>San José</span><span>Tuxtla</span><span>Mendoza</span><span>São Paulo</span><span>Buenos Aires</span><span>Ciudad de México</span><span>Bogotá</span><span>Lima</span><span>Santiago</span><span>Quito</span><span>Montevideo</span><span>Querétaro</span><span>San José</span><span>Tuxtla</span><span>Mendoza</span>
+  </div>
+</div>
+
+<!-- ============================ IDEAS FUERZA ============================ -->
+<section class="ideas-fuerza" id="ideas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="if_eyebrow">Ideas fuerza</span>
+      <h2 data-i18n="if_title">Lo que somos.</h2>
+      <p data-i18n="if_lead">Ocho conceptos que orientan el trabajo del HUB,
+      desde la gestión interna del conocimiento hasta el impacto real en las
+      ciudades de la región.</p>
+    </div>
+
+    <div class="ideas-grid">
+      <article class="idea reveal"><span class="idea-num">01</span><h4 data-i18n="if_1">Gestión del conocimiento</h4></article>
+      <article class="idea reveal"><span class="idea-num">02</span><h4 data-i18n="if_2">Colaboración y apoyo</h4></article>
+      <article class="idea reveal"><span class="idea-num">03</span><h4 data-i18n="if_3">Acceso a oportunidades</h4></article>
+      <article class="idea reveal"><span class="idea-num">04</span><h4 data-i18n="if_4">Legitimación política</h4></article>
+      <article class="idea reveal"><span class="idea-num">05</span><h4 data-i18n="if_5">Innovación</h4></article>
+      <article class="idea reveal"><span class="idea-num">06</span><h4 data-i18n="if_6">Optimización de recursos</h4></article>
+      <article class="idea reveal"><span class="idea-num">07</span><h4 data-i18n="if_7">Maximización de impacto</h4></article>
+      <article class="idea reveal"><span class="idea-num">08</span><h4 data-i18n="if_8">Escalabilidad</h4></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROPUESTA DE VALOR ============================ -->
+<section class="propuesta" id="propuesta">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="pv_eyebrow">Propuesta de valor</span>
+      <h2 data-i18n="pv_title">Hacia adentro y hacia afuera.</h2>
+      <p data-i18n="pv_lead">El HUB genera valor en dos planos: dentro de la red,
+      fortaleciendo a sus integrantes; y hacia el ecosistema más amplio,
+      mejorando la calidad de vida en las ciudades de América Latina y el Caribe.</p>
+    </div>
+
+    <div class="propuesta-grid">
+      <div class="prop-col reveal">
+        <h3 data-i18n="pv_h1">Al interior del HUB</h3>
+        <ul class="prop-list">
+          <li data-i18n="pv_i1">Conectamos stakeholders en una red de actores relacionados con la innovación pública en la región.</li>
+          <li data-i18n="pv_i2">Generamos acceso a conocimiento, información, herramientas y metodologías.</li>
+          <li data-i18n="pv_i3">Centralizamos y difundimos oportunidades de financiamiento y alianzas estratégicas.</li>
+          <li data-i18n="pv_i4">Brindamos asesoría técnica en implementación de proyectos piloto.</li>
+          <li data-i18n="pv_i5">Fortalecemos capacidades en innovación y resiliencia climática.</li>
+        </ul>
+      </div>
+      <div class="prop-col reveal">
+        <h3 data-i18n="pv_h2">Al exterior del HUB</h3>
+        <ul class="prop-list">
+          <li data-i18n="pv_e1">Posicionamos la innovación urbana en la agenda municipal regional.</li>
+          <li data-i18n="pv_e2">Mejoramos la calidad de vida de las habitantes y los habitantes de las ciudades de América Latina y el Caribe.</li>
+          <li data-i18n="pv_e3">Optimizamos recursos de los gobiernos replicando soluciones probadas.</li>
+          <li data-i18n="pv_e4">Damos respuesta a nuevas problemáticas compartidas en la región.</li>
+          <li data-i18n="pv_e5">Maximizamos el impacto de la inversión pública y privada.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ AUDIENCIAS ============================ -->
+<section class="audiencias" id="audiencias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="au_eyebrow">Audiencias</span>
+      <h2 data-i18n="au_title">Cuatro círculos, una sola red.</h2>
+      <p data-i18n="au_lead">El HUB se organiza en círculos concéntricos:
+      desde la red interna que lo activa hasta la comunidad ampliada
+      que lo legitima en el territorio.</p>
+    </div>
+
+    <div class="aud-grid">
+      <article class="aud-card nucleo reveal">
+        <span class="level" data-i18n="au_1_l">Núcleo</span>
+        <div>
+          <h4 data-i18n="au_1_t">Red interna HUB</h4>
+          <p data-i18n="au_1_d">El equipo y los miembros activos que dirigen la propuesta de valor de la red.</p>
+        </div>
+      </article>
+      <article class="aud-card impulso reveal">
+        <span class="level" data-i18n="au_2_l">Impulso</span>
+        <div>
+          <h4 data-i18n="au_2_t">Multilaterales, gobiernos y sector privado</h4>
+          <p data-i18n="au_2_d">Quienes financian, legitiman, colaboran y adhieren. Sin ellos no hay HUB posible.</p>
+        </div>
+      </article>
+      <article class="aud-card expansion reveal">
+        <span class="level" data-i18n="au_3_l">Expansión</span>
+        <div>
+          <h4 data-i18n="au_3_t">Ciudades miembro y nuevas</h4>
+          <p data-i18n="au_3_d">Ciudades establecidas, activas o pasivas, y ciudades nuevas que se incorporan a la red.</p>
+        </div>
+      </article>
+      <article class="aud-card ampliada reveal">
+        <span class="level" data-i18n="au_4_l">Ampliada</span>
+        <div>
+          <h4 data-i18n="au_4_t">Comunidad ampliada</h4>
+          <p data-i18n="au_4_d">Potenciales ciudades miembro, entidades académicas y oficinas independientes que orbitan la red.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CIUDADES (customización) ============================ -->
+<section class="custom-ciudad" id="ciudades">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ci_eyebrow">Ciudades miembro</span>
+      <h2 data-i18n="ci_title">Cada ciudad, su sello.</h2>
+      <p data-i18n="ci_lead">El sistema visual del HUB se fragmenta para que
+      cada ciudad miembro tenga su propia versión del logo, utilizable como
+      sello en sus publicaciones.</p>
+    </div>
+
+    <div class="labels-grid reveal">
+      <div class="city-label c-mandarina"><div class="hub-part">HUB</div><div class="city-part">São<br>Paulo</div></div>
+      <div class="city-label c-carmin"><div class="hub-part">HUB</div><div class="city-part">Tuxtla</div></div>
+      <div class="city-label c-teal"><div class="hub-part">HUB</div><div class="city-part">Quito</div></div>
+      <div class="city-label c-lima"><div class="hub-part">HUB</div><div class="city-part">Mendoza</div></div>
+      <div class="city-label c-rosa"><div class="hub-part">HUB</div><div class="city-part">San<br>José</div></div>
+      <div class="city-label c-mandarina"><div class="hub-part">HUB</div><div class="city-part">Querétaro</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA FINAL ============================ -->
+<section class="cta-final" id="contacto">
+  <div class="container reveal">
+    <span class="eyebrow" data-i18n="cta_eyebrow">Contacto</span>
+    <h2 data-i18n="cta_title">Suma tu ciudad al HUB.</h2>
+    <p data-i18n="cta_p">Si representas a un gobierno local, un organismo
+    multilateral, una institución académica o una organización del sector
+    privado interesada en la innovación urbana, escríbenos.</p>
+    <a class="btn btn-primary" href="mailto:[CORREO-DE-CONTACTO]?subject=Sumar%20mi%20ciudad%20al%20HUB" data-i18n="cta_btn">Escribir al HUB →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-line">
+          <span class="iso-hub" style="color:var(--mandarina); width:32px; height:32px;" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor">
+                <path d="M50,8 L66,16 L66,32 L50,40 L34,32 L34,16 Z"/>
+                <path d="M22,38 L38,46 L38,62 L22,70 L6,62 L6,46 Z"/>
+                <path d="M78,38 L94,46 L94,62 L78,70 L62,62 L62,46 Z"/>
+                <path d="M50,68 L66,76 L66,92 L50,100 L34,92 L34,76 Z"/>
+              </g>
+            </svg>
+          </span>
+          HUB
+        </div>
+        <p class="baseline" data-i18n="ft_baseline">Ciudades de América Latina y el Caribe por la Innovación</p>
+        <p style="color:rgba(255,255,255,.55); max-width:38ch; margin-top:var(--sp-2);" data-i18n="ft_p1">
+          Plataforma regional para conectar gobiernos locales y co-crear
+          soluciones que mejoren la vida en las ciudades.
+        </p>
+      </div>
+      <div>
+        <h5 data-i18n="ft_h2">Navegar</h5>
+        <ul>
+          <li><a href="#propuesta" data-i18n="nav_value">Propuesta</a></li>
+          <li><a href="#audiencias" data-i18n="nav_aud">Audiencias</a></li>
+          <li><a href="#ciudades" data-i18n="nav_cities">Ciudades</a></li>
+          <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft_h3">Contacto</h5>
+        <ul>
+          <li><a href="mailto:[CORREO-DE-CONTACTO]">[CORREO-DE-CONTACTO]</a></li>
+          <li data-i18n="ft_loc">América Latina y el Caribe</li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft_h4">Valores</h5>
+        <ul>
+          <li data-i18n="ft_v1">Transparencia</li>
+          <li data-i18n="ft_v2">Creatividad</li>
+          <li data-i18n="ft_v3">Confianza</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="ft_copy">© 2026 HUB de Ciudades. Iniciativa abierta.</span>
+      <span data-i18n="ft_id">Manual de Identidad Visual 02.26</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  es: {
+    page_title: "HUB — Ciudades de América Latina y el Caribe por la Innovación",
+    meta_desc: "HUB — Ciudades de América Latina y el Caribe por la Innovación. Plataforma regional para conectar gobiernos locales y fortalecer capacidades de innovación.",
+    skip: "Saltar al contenido",
+    nav_value: "Propuesta", nav_aud: "Audiencias", nav_cities: "Ciudades",
+    nav_contact: "Contacto", nav_cta: "Sumarse",
+    hero_eyebrow: "América Latina y el Caribe",
+    hero_title: "Ciudades por la innovación.",
+    hero_lead: "Una plataforma regional para conectar gobiernos locales y fortalecer capacidades de innovación orientadas a resolver los retos urbanos compartidos por las municipalidades de la región.",
+    hero_cta1: "Conocer la propuesta", hero_cta2: "Sumar mi ciudad",
+    if_eyebrow: "Ideas fuerza", if_title: "Lo que somos.",
+    if_lead: "Ocho conceptos que orientan el trabajo del HUB, desde la gestión interna del conocimiento hasta el impacto real en las ciudades de la región.",
+    if_1: "Gestión del conocimiento", if_2: "Colaboración y apoyo",
+    if_3: "Acceso a oportunidades",  if_4: "Legitimación política",
+    if_5: "Innovación", if_6: "Optimización de recursos",
+    if_7: "Maximización de impacto", if_8: "Escalabilidad",
+    pv_eyebrow: "Propuesta de valor", pv_title: "Hacia adentro y hacia afuera.",
+    pv_lead: "El HUB genera valor en dos planos: dentro de la red, fortaleciendo a sus integrantes; y hacia el ecosistema más amplio, mejorando la calidad de vida en las ciudades de América Latina y el Caribe.",
+    pv_h1: "Al interior del HUB",
+    pv_i1: "Conectamos stakeholders en una red de actores relacionados con la innovación pública en la región.",
+    pv_i2: "Generamos acceso a conocimiento, información, herramientas y metodologías.",
+    pv_i3: "Centralizamos y difundimos oportunidades de financiamiento y alianzas estratégicas.",
+    pv_i4: "Brindamos asesoría técnica en implementación de proyectos piloto.",
+    pv_i5: "Fortalecemos capacidades en innovación y resiliencia climática.",
+    pv_h2: "Al exterior del HUB",
+    pv_e1: "Posicionamos la innovación urbana en la agenda municipal regional.",
+    pv_e2: "Mejoramos la calidad de vida de las habitantes y los habitantes de las ciudades de América Latina y el Caribe.",
+    pv_e3: "Optimizamos recursos de los gobiernos replicando soluciones probadas.",
+    pv_e4: "Damos respuesta a nuevas problemáticas compartidas en la región.",
+    pv_e5: "Maximizamos el impacto de la inversión pública y privada.",
+    au_eyebrow: "Audiencias", au_title: "Cuatro círculos, una sola red.",
+    au_lead: "El HUB se organiza en círculos concéntricos: desde la red interna que lo activa hasta la comunidad ampliada que lo legitima en el territorio.",
+    au_1_l: "Núcleo", au_1_t: "Red interna HUB",
+    au_1_d: "El equipo y los miembros activos que dirigen la propuesta de valor de la red.",
+    au_2_l: "Impulso", au_2_t: "Multilaterales, gobiernos y sector privado",
+    au_2_d: "Quienes financian, legitiman, colaboran y adhieren. Sin ellos no hay HUB posible.",
+    au_3_l: "Expansión", au_3_t: "Ciudades miembro y nuevas",
+    au_3_d: "Ciudades establecidas, activas o pasivas, y ciudades nuevas que se incorporan a la red.",
+    au_4_l: "Ampliada", au_4_t: "Comunidad ampliada",
+    au_4_d: "Potenciales ciudades miembro, entidades académicas y oficinas independientes que orbitan la red.",
+    ci_eyebrow: "Ciudades miembro", ci_title: "Cada ciudad, su sello.",
+    ci_lead: "El sistema visual del HUB se fragmenta para que cada ciudad miembro tenga su propia versión del logo, utilizable como sello en sus publicaciones.",
+    cta_eyebrow: "Contacto", cta_title: "Suma tu ciudad al HUB.",
+    cta_p: "Si representas a un gobierno local, un organismo multilateral, una institución académica o una organización del sector privado interesada en la innovación urbana, escríbenos.",
+    cta_btn: "Escribir al HUB →",
+    ft_baseline: "Ciudades de América Latina y el Caribe por la Innovación",
+    ft_p1: "Plataforma regional para conectar gobiernos locales y co-crear soluciones que mejoren la vida en las ciudades.",
+    ft_h2: "Navegar", ft_h3: "Contacto",
+    ft_loc: "América Latina y el Caribe",
+    ft_h4: "Valores", ft_v1: "Transparencia", ft_v2: "Creatividad", ft_v3: "Confianza",
+    ft_copy: "© 2026 HUB de Ciudades. Iniciativa abierta.",
+    ft_id: "Manual de Identidad Visual 02.26"
+  },
+  en: {
+    page_title: "HUB — Cities of Latin America and the Caribbean for Innovation",
+    meta_desc: "HUB — Cities of Latin America and the Caribbean for Innovation. Regional platform to connect local governments and strengthen innovation capabilities.",
+    skip: "Skip to content",
+    nav_value: "Value", nav_aud: "Audiences", nav_cities: "Cities",
+    nav_contact: "Contact", nav_cta: "Join",
+    hero_eyebrow: "Latin America and the Caribbean",
+    hero_title: "Cities for innovation.",
+    hero_lead: "A regional platform to connect local governments and strengthen innovation capabilities aimed at solving the urban challenges shared by municipalities across the region.",
+    hero_cta1: "See the proposal", hero_cta2: "Join my city",
+    if_eyebrow: "Core ideas", if_title: "What we are.",
+    if_lead: "Eight concepts that guide the work of the HUB, from internal knowledge management to real impact in the region's cities.",
+    if_1: "Knowledge management", if_2: "Collaboration and support",
+    if_3: "Access to opportunities", if_4: "Political legitimacy",
+    if_5: "Innovation", if_6: "Resource optimization",
+    if_7: "Impact maximization", if_8: "Scalability",
+    pv_eyebrow: "Value proposition", pv_title: "Inwards and outwards.",
+    pv_lead: "The HUB creates value on two planes: within the network, strengthening its members; and toward the wider ecosystem, improving quality of life in cities across Latin America and the Caribbean.",
+    pv_h1: "Within the HUB",
+    pv_i1: "We connect stakeholders in a network of actors related to public innovation in the region.",
+    pv_i2: "We provide access to knowledge, information, tools and methodologies.",
+    pv_i3: "We centralize and share funding opportunities and strategic alliances.",
+    pv_i4: "We offer technical advisory for pilot project implementation.",
+    pv_i5: "We strengthen capacities in innovation and climate resilience.",
+    pv_h2: "Beyond the HUB",
+    pv_e1: "We position urban innovation on the regional municipal agenda.",
+    pv_e2: "We improve quality of life for the inhabitants of Latin American and Caribbean cities.",
+    pv_e3: "We optimize government resources by replicating proven solutions.",
+    pv_e4: "We respond to new problems shared across the region.",
+    pv_e5: "We maximize the impact of public and private investment.",
+    au_eyebrow: "Audiences", au_title: "Four circles, one network.",
+    au_lead: "The HUB is organized in concentric circles: from the inner network that activates it to the extended community that legitimizes it in the territory.",
+    au_1_l: "Core", au_1_t: "Inner HUB network",
+    au_1_d: "The team and active members who steer the network's value proposition.",
+    au_2_l: "Drive", au_2_t: "Multilateral bodies, local governments and private sector",
+    au_2_d: "Those who fund, legitimize, collaborate and adhere. Without them there is no HUB.",
+    au_3_l: "Expansion", au_3_t: "Member and new cities",
+    au_3_d: "Established cities, active or passive, and new cities joining the network.",
+    au_4_l: "Extended", au_4_t: "Extended community",
+    au_4_d: "Potential member cities, academic entities and independent offices orbiting the network.",
+    ci_eyebrow: "Member cities", ci_title: "Each city, its own seal.",
+    ci_lead: "The HUB's visual system fragments so that each member city gets its own version of the logo, usable as a seal in its publications.",
+    cta_eyebrow: "Contact", cta_title: "Join your city to the HUB.",
+    cta_p: "If you represent a local government, multilateral body, academic institution or private-sector organization interested in urban innovation, write to us.",
+    cta_btn: "Write to the HUB →",
+    ft_baseline: "Cities of Latin America and the Caribbean for Innovation",
+    ft_p1: "Regional platform to connect local governments and co-create solutions that improve life in cities.",
+    ft_h2: "Navigate", ft_h3: "Contact",
+    ft_loc: "Latin America and the Caribbean",
+    ft_h4: "Values", ft_v1: "Transparency", ft_v2: "Creativity", ft_v3: "Trust",
+    ft_copy: "© 2026 HUB de Ciudades. Open initiative.",
+    ft_id: "Visual ID Manual 02.26"
+  }
+};
+
+(function () {
+  const langButtons = document.querySelectorAll('[data-lang-btn]');
+  function setLang(lang) {
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = I18N[lang][key];
+      if (value === undefined) return;
+      if (/<[a-z][\s\S]*>/i.test(value)) el.innerHTML = value;
+      else if (el.tagName === 'TITLE') el.textContent = value;
+      else if (el.tagName === 'META') el.setAttribute('content', value);
+      else el.textContent = value;
+    });
+    langButtons.forEach(b => {
+      const isActive = b.getAttribute('data-lang-btn') === lang;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  langButtons.forEach(b => b.addEventListener('click', () => setLang(b.getAttribute('data-lang-btn'))));
+  let initialLang = 'es';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved && I18N[saved]) initialLang = saved;
+    else if (navigator.language && navigator.language.startsWith('en')) initialLang = 'en';
+  } catch (e) {}
+  setLang(initialLang);
+
+  const toggle = document.querySelector('.menu-toggle');
+  const list = document.getElementById('nav-list');
+  if (toggle && list) {
+    toggle.addEventListener('click', () => {
+      const open = list.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      list.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+})();
+</script>
+
+</body>
+</html>
